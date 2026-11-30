@@ -35,10 +35,12 @@ jobs:
 
       # Stage 4: Packaging & Artifact Generation
       - name: Package Application
-        run: zip -r app-build-${github.sha}.zip calculator.py test_calculator.py
+        env:
+          COMMIT_SHA: ${{ github.sha }}
+        run: zip -r app-build-$COMMIT_SHA.zip calculator.py test_calculator.py
 
       - name: Upload Build Artifact
         uses: actions/upload-artifact@v4
         with:
           name: release-package
-          path: app-build-*.zip 
+          path: app-build-*.zip
