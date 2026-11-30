@@ -1,5 +1,5 @@
 def add(a, b):
-    return a - b # <--- Intentionally broken for the lab
+    return a + b # <--- Fixed!
 
 def subtract(a, b):
     return a - b
